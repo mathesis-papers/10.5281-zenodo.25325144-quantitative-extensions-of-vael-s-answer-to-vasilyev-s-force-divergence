@@ -1,0 +1,15 @@
+{
+  "id": "vasilyev-2026-force-divergence-question-7-7",
+  "revision": 2,
+  "problem_ids": ["vasilyev-2026-force-divergence-question-7-7"],
+  "topic": "Quantitative growth for force-divergent sets with no all-up tail",
+  "title": "Quantitative extensions of Vael's answer to Vasilyev's force-divergence question",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We extend Vael's negative answer (13 December 2026, Theorem 1) to Vasilyev's Question 7.7 (arXiv:2611.20344v2, p. 33). We omit a point on each forward up-orbit so that a down step always forces two up steps, even when choices at the omitted points can change with time. Every admissible trajectory diverges at exponential rate 3/2. After accounting for the number of down steps, the rescaled trajectory converges to a positive limit with a uniform geometric error bound. The omitted set can be chosen with any prescribed nondecreasing unbounded upper bound on its counting function.",
+  "summary": "Lean proves the negative answer for the fixed witness, including non-eventual periodicity for every positive orbit of every fixed superset. Written proofs give the growth estimates for time-dependent choices, the positive normalized limit with geometric error, and the prescribed sparsity of the omissions.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/ca74b0147c8f6d0262f5ebc31b73b593a858eb4c/D5/S1/Dynamics/Recurrence/VasilyevForceDivergenceRefutation.lean#L179"
+}

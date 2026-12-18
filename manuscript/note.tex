@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Quantitative extensions of Vael's answer to Vasilyev's force-divergence question},pdfauthor={Haobo Ma, Wenlin Zhang},pdfsubject={Up-down maps on the positive integers, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Quantitative extensions of Vael's answer to\\Vasilyev's force-divergence question}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore, Singapore\\
+\small ChronoAI Pte Ltd, Singapore}
+\date{16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend Vael's negative answer (13 December 2026, Theorem~1) to
+Vasilyev's Question~7.7 (arXiv:2611.20344v2, p.~33).
+We omit a point on each forward up-orbit so that a down step always
+forces two up steps, even when choices at the omitted points can change
+with time. Every admissible trajectory diverges at exponential rate $3/2$.
+After accounting for the number of down steps, the rescaled trajectory
+converges to a positive limit with a uniform geometric error bound.
+The omitted set can be chosen with any prescribed nondecreasing unbounded
+upper bound on its counting function.
+\end{abstract}
+
+\section{Force-divergence and all-up tails}
+Write $P=\{1,2,\ldots\}$. Vasilyev's up-down map
+\cite[Definition~1.1]{vasilyev} uses two steps
+\[
+ U(m)=\lceil 3m/2\rceil,\qquad D(m)=\lceil m/2\rceil.
+\]
+For $S\subseteq P$, the map $T_S$ uses $U$ on $S$ and $D$ on its complement.
+The odd up-set gives the Collatz map with one halving per step
+\cite[\S1]{lagarias}. A set $A\subseteq P$ is \emph{force-divergent}
+if for every $A\subseteq S\subseteq P$ some $T_S$-orbit is unbounded.
+An \emph{all-up tail} is $\{U^k(y):k\geq 0\}$ for some $y\in P$, where
+$U^0(y)=y$. Vasilyev asks whether every force-divergent set contains
+such a tail \cite[Question~7.7]{vasilyev}. Vael's logarithmic bands meet
+every four consecutive points on an up-orbit and force a three-step
+growth bound from every start $x\geq52$ \cite[Theorem~1(a),(c)]{vael}.
+Vael also constructs sparse forced sets with a common divergent start
+\cite[Theorem~2]{vael}. We instead quantify growth from every positive
+start for sets with a sparse complement.
+
+Vasilyev gives the two-up recovery mechanism and general step-count estimates
+\cite[Propositions~3.3(c), 5.1(a) and \S6.5]{vasilyev}. His exact floor formula
+for all-up orbits \cite[Lemma~2.1(d)]{vasilyev} gives a normalized limit in
+that case. We use gaps below the omissions and sum the rounding errors for
+mixed trajectories. This supplies a class for Question~7.14 \cite[p.~33]{vasilyev}.
+
+\section{The spacing criterion}
+For $B\subseteq P$, call a trajectory $(x_i)_{i\geq0}$ \emph{admissible}
+if it takes $U$ outside $B$ and may take either step at a point of $B$.
+The choice may depend on time and on the preceding steps. Thus every
+$T_S$-orbit for $S\supseteq P\setminus B$ is admissible. Write $x=x_0$,
+let $d_t$ count down steps at times $0,\ldots,t-1$, and set
+$N_B(y)=\#\{b\in B:b\le y\}$. Put $a=3/2$ and $r=9/8$.
+
+\begin{theorem}\label{thm:spacing}
+Let $B$ be empty or given by a strictly increasing finite or infinite
+sequence of positive integers with first element at least $7$ and each
+successor greater than twice its predecessor. Every admissible trajectory from
+$x\in P$ satisfies, for integers $t\geq0$,
+\begin{equation}\label{eq:bound}
+ d_t\leq \min\{\lceil t/3\rceil, N_B((x+1)a^t)\},\qquad
+ x_t\geq xa^t3^{-d_t}\geq \frac{x}{2}r^{\lfloor t/3\rfloor}.
+\end{equation}
+There is a constant $L\in[x,xe^{54/x}]$ for the trajectory such that
+\begin{equation}\label{eq:amplitude}
+ 0\leq \log\!\left(\frac{L}{x_t3^{d_t}a^{-t}}\right)
+ \leq \frac{54}{x}r^{-\lfloor t/3\rfloor}.
+\end{equation}
+In particular, $x_ta^{-t}$ tends to a positive limit if there are finitely
+many down steps and tends to zero if there are infinitely many.
+\end{theorem}
+
+\begin{proof}
+If a down step occurs at $m\in B$, let $b$ be the preceding omission,
+or $3$ for the first omission. Then $m>2b$ and $m\geq 7$. The estimates
+\[
+ b<D(m)<U(D(m))\leq (3m+5)/4 < m
+\]
+put both values outside $B$. The two subsequent steps are up, and the
+endpoint is $U^2(D(m))\geq (3/2)^2(m/2)=rm>m$. Before the next down step
+the trajectory can only increase. Thus down steps are separated by at
+least two up steps, and their starting values strictly increase.
+
+Both step maps satisfy $x_{i+1}+1\leq a(x_i+1)$, giving
+$x_i+1\leq a^i(x+1)$. Distinct down steps therefore give distinct omissions
+counted by $N_B((x+1)a^t)$. Separation gives $d_t\leq\lceil t/3\rceil$.
+Multiplying the lower factors $a$ and $1/2=a/3$ gives the first orbit bound
+in \eqref{eq:bound}. For $t=3j+s$ with $s\in\{0,1,2\}$,
+$a^t3^{-\lceil t/3\rceil}$ equals $r^j$ times $1$, $1/2$ or $3/4$,
+respectively. This gives the second bound.
+
+Write a step as $x_{i+1}=a_i x_i+\epsilon_i$, where
+$a_i\in\{a,1/2\}$ and $0\leq\epsilon_i\leq1/2$. With
+$q_i=x_i3^{d_i}a^{-i}$,
+\[
+ 0\leq\log(q_{i+1}/q_i)
+ =\log\!\left(1+\frac{\epsilon_i}{a_i x_i}\right)
+ \leq \frac1{x_i}.
+\]
+By \eqref{eq:bound} the sum from $i=t$ onward is at most
+$(2/x)\,3r^{-\lfloor t/3\rfloor}/(1-1/r)=(54/x)r^{-\lfloor t/3\rfloor}$.
+Hence the nondecreasing sequence $q_i$ converges to $L$ with the asserted
+bounds. Since $x_ta^{-t}=q_t3^{-d_t}$, the two possibilities follow from
+whether $d_t$ eventually stabilizes or tends to infinity.
+\end{proof}
+
+The normalization argument uses only the lower bound
+$x_i\geq(x/2)r^{\lfloor i/3\rfloor}$. Thus \eqref{eq:amplitude}
+and the two alternatives for $x_ta^{-t}$ also hold for the paths from
+$x\geq52$ in Vael's logarithmic-band example \cite[Theorem~1(c)]{vael}.
+For Vael's fixed map $T_{A^*}$, where $A^*$ is the forced set in that
+example, every four consecutive steps include a down step by the
+four-point hitting property. Thus $d_t\geq\lfloor t/4\rfloor$, and the
+boundedness of $q_t$ gives $\limsup_{t\to\infty}x_t^{1/t}\leq a3^{-1/4}$.
+
+\section{Omitting a point from every up-orbit}
+\begin{corollary}\label{cor:witness}
+Set $b_0=3$, choose integers $k_n\geq 2b_{n-1}$ for $n\geq1$, and put
+$b_n=U^{k_n}(n)$. Let $B=\{b_n:n\geq1\}$ and $A=P\setminus B$.
+Then $A$ is force-divergent and contains no all-up tail. For each fixed
+$x\in P$, the first $t$ steps of any admissible trajectory starting at $x$
+contain $O_x(\log(t+2))$ down steps, and $x_t^{1/t}$ tends to $3/2$
+uniformly over those trajectories. Every $T_A$-orbit takes infinitely many
+down steps and satisfies $x_t(3/2)^{-t}\to0$.
+
+Given any nondecreasing unbounded function $h:P\to[0,\infty)$, the $k_n$
+can also be chosen so that $N_B(N)\leq h(N)$ for every $N\in P$.
+\end{corollary}
+
+\begin{proof}
+The inequality $U(m)\geq m+1$ gives $b_n\ge n+k_n>2b_{n-1}$,
+so Theorem~\ref{thm:spacing} applies. The up-orbit starting at $n$ visits
+$b_n$, proving the tail claim. Also $b_n\geq a^{2b_{n-1}}$ and
+$b_{n-1}\geq3\cdot2^{n-1}$. Therefore $b_n\leq(x+1)a^t$ implies
+$6\cdot2^{n-1}\leq t+\log_a(x+1)$. The count in \eqref{eq:bound} gives the
+claimed uniform bound on $d_t$. The inequalities
+$xa^t3^{-d_t}\leq x_t\leq (x+1)a^t$ give the root limit.
+
+After a last down step, a $T_A$-orbit would follow an all-up tail inside
+$A$, so it takes infinitely many down steps. Its scaled limit follows
+from \eqref{eq:amplitude}. To impose the counting bound, increase each
+$k_n$ until $h(b_n)\geq n$, which is possible because $U^k(n)$ tends to
+infinity. If $b_n\leq N<b_{n+1}$, then $N_B(N)=n\leq h(b_n)\leq h(N)$.
+For $N<b_1$ the count is zero.
+\end{proof}
+
+\paragraph{Scope.}
+For the choice $k_n=2b_{n-1}$, the pinned Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/ca74b0147c8f6d0262f5ebc31b73b593a858eb4c/D5/S1/Dynamics/Recurrence/VasilyevForceDivergenceRefutation.lean\#L179}{\texttt{result}}
+proves the negative answer to Question~7.7. The supporting lemma
+\texttt{all\_positive\_not\_eventually\_periodic} proves that every positive
+orbit of every fixed $T_S$ with $S\supseteq A$ is non-eventually periodic.
+The spacing criterion, quantitative estimates and corollary extensions have
+written proofs. Question~7.11 concerns a specified periodic set and stays
+open here.
+
+\begin{thebibliography}{9}
+\bibitem{vasilyev} Oleg Vasilyev,
+\emph{Up or down at every integer: Collatz-type maps of arbitrary sets and the
+up-down graph}, arXiv:2611.20344v2 (18 November 2026).
+\href{https://arxiv.org/html/2611.20344v2\#S7.Thmtheorem7}{Question~7.7}.
+\bibitem{vael} Arden Vael,
+\emph{Force-divergent sets without chain tails in the Collatz up-down graph},
+R-Station, version~1 (13 December 2026), Theorems~1 and~2.
+\url{https://rstation.ai/problems/collatz/papers/351}.
+\bibitem{lagarias} Jeffrey C. Lagarias,
+\emph{The $3x+1$ problem: An annotated bibliography (1963--1999)},
+\href{https://arxiv.org/abs/math/0309224v13}{arXiv:math/0309224v13}
+(11 January 2011).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

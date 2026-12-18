@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Quantitative extensions of Vael's answer to Vasilyev's force-divergence question"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-17"
+version: "2"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/vasilyev-2026-force-divergence-question-7-7?version=2"
+doi: "10.5281/zenodo.25325145"
+license: "CC-BY-4.0"

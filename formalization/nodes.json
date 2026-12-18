@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:vasilyev-2026-force-divergence-question-7-7:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "ca74b0147c8f6d0262f5ebc31b73b593a858eb4c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ca74b0147c8f6d0262f5ebc31b73b593a858eb4c/D5/S1/Dynamics/Recurrence/VasilyevForceDivergenceRefutation.lean#L179"
+      },
+      "lineage": "collected:vasilyev-2026-force-divergence-question-7-7:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "vasilyev-2026-force-divergence-question-7-7",
+      "scope": "in_scope",
+      "statement": "Let $B$ be empty or given by a strictly increasing finite or infinite\nsequence of positive integers with first element at least $7$ and each\nsuccessor greater than twice its predecessor. Every admissible trajectory from\n$x\\in P$ satisfies, for integers $t\\geq0$,\n\\begin{equation}\n d_t\\leq \\min\\{\\lceil t/3\\rceil, N_B((x+1)a^t)\\},\\qquad\n x_t\\geq xa^t3^{-d_t}\\geq \\frac{x}{2}r^{\\lfloor t/3\\rfloor}.\n\\end{equation}\nThere is a constant $L\\in[x,xe^{54/x}]$ for the trajectory such that\n\\begin{equation}\n 0\\leq \\log\\!\\left(\\frac{L}{x_t3^{d_t}a^{-t}}\\right)\n \\leq \\frac{54}{x}r^{-\\lfloor t/3\\rfloor}.\n\\end{equation}\nIn particular, $x_ta^{-t}$ tends to a positive limit if there are finitely\nmany down steps and tends to zero if there are infinitely many.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Quantitative extensions of Vael's answer to Vasilyev's force-divergence question",
+      "toolchain": null,
+      "version": 2,
+      "work": "vasilyev-2026-force-divergence-question-7-7"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:vasilyev-2026-force-divergence-question-7-7:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ca74b0147c8f6d0262f5ebc31b73b593a858eb4c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ca74b0147c8f6d0262f5ebc31b73b593a858eb4c/D5/S1/Dynamics/Recurrence/VasilyevForceDivergenceRefutation.lean#L179"
+      },
+      "lineage": "collected:vasilyev-2026-force-divergence-question-7-7:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "vasilyev-2026-force-divergence-question-7-7",
+      "scope": "in_scope",
+      "statement": "Set $b_0=3$, choose integers $k_n\\geq 2b_{n-1}$ for $n\\geq1$, and put\n$b_n=U^{k_n}(n)$. Let $B=\\{b_n:n\\geq1\\}$ and $A=P\\setminus B$.\nThen $A$ is force-divergent and contains no all-up tail. For each fixed\n$x\\in P$, the first $t$ steps of any admissible trajectory starting at $x$\ncontain $O_x(\\log(t+2))$ down steps, and $x_t^{1/t}$ tends to $3/2$\nuniformly over those trajectories. Every $T_A$-orbit takes infinitely many\ndown steps and satisfies $x_t(3/2)^{-t}\\to0$.\n\nGiven any nondecreasing unbounded function $h:P\\to[0,\\infty)$, the $k_n$\ncan also be chosen so that $N_B(N)\\leq h(N)$ for every $N\\in P$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Quantitative extensions of Vael's answer to Vasilyev's force-divergence question",
+      "toolchain": null,
+      "version": 2,
+      "work": "vasilyev-2026-force-divergence-question-7-7"
+    }
+  ]
+}

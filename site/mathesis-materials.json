@@ -1,0 +1,14 @@
+{
+  "doi": "10.5281/zenodo.25325145",
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25325144-quantitative-extensions-of-vael-s-answer-to-vasilyev-s-force-divergence/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25325144-quantitative-extensions-of-vael-s-answer-to-vasilyev-s-force-divergence/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25325144-quantitative-extensions-of-vael-s-answer-to-vasilyev-s-force-divergence",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25325144-quantitative-extensions-of-vael-s-answer-to-vasilyev-s-force-divergence/",
+  "slides": [],
+  "version": 2,
+  "visualizations": [],
+  "work": "vasilyev-2026-force-divergence-question-7-7"
+}
